@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#63d7ff">
+    <title>Flappy Rush</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell" aria-label="Flappy Rush browser game">
+      <section class="game-panel">
+        <div class="hud" aria-live="polite">
+          <div class="hud-card">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>Best</span>
+            <strong id="best">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>Coins</span>
+            <strong id="coins">0</strong>
+          </div>
+        </div>
+
+        <canvas id="game" width="432" height="768" aria-label="Flappy Rush game area"></canvas>
+
+        <div class="center-overlay" id="overlay">
+          <div class="title-block">
+            <p class="eyebrow" id="status">Ready</p>
+            <h1>Flappy Rush</h1>
+            <p id="message">Tap, click, or press Space to flap through the gates.</p>
+          </div>
+          <button id="startButton" class="primary-button" type="button">Start Run</button>
+          <div class="tips">
+            <span>Perfect center passes build streaks.</span>
+            <span>Coins add pressure and bonus points.</span>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
